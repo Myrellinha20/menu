@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Menu Vertical | Transição Ainda Mais Lenta | Letras Contornadas que Preenchem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Poppins', sans-serif;
+            padding: 2rem;
+        }
+
+        .menu-container {
+            background: transparent;
+            padding: 0;
+            box-shadow: none;
+            border: none;
+        }
+
+        .vertical-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .menu-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 3.5rem;
+        }
+
+        .menu-track {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-link {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: inherit;
+            letter-spacing: -0.01em;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            outline: none;
+        }
+
+        .menu-link:hover, 
+        .menu-link:focus, 
+        .menu-link:active,
+        .menu-link:visited {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            outline: none;
+        }
+
+        .menu-text {
+            display: inline-block;
+            vertical-align: middle;
+            position: relative;
+            color: transparent;
+            -webkit-text-stroke: 1.5px #1a4d8c;
+            text-stroke: 1.5px #1a4d8c;
+            transition: all 2.2s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+            font-weight: 700;
+        }
+
+        .menu-track::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 1.8rem;
+            background: #1a4d8c;
+            border-radius: 4px;
+            transition: all 2.2s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+            z-index: 1;
+            box-shadow: 0 0 2px rgba(0,0,0,0.3);
+        }
+
+        .menu-item:hover .menu-track::before {
+            left: calc(100% + 12px);
+            background: linear-gradient(180deg, #3b82f6, #60a5fa, #3b82f6);
+            width: 4px;
+            height: 2.2rem;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+            border-radius: 6px;
+        }
+
+        .menu-item:hover .menu-text {
+            color: #3b82f6;
+            -webkit-text-stroke: 0px transparent;
+            text-stroke: 0px transparent;
+            background: linear-gradient(120deg, #3b82f6, #60a5fa, #93c5fd, #60a5fa, #3b82f6);
+            background-size: 250% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: fillAndShine 2.2s cubic-bezier(0.2, 0.9, 0.3, 1.05) forwards;
+        }
+
+        @keyframes fillAndShine {
+            0% {
+                background-position: 0% 50%;
+                letter-spacing: -0.01em;
+            }
+            100% {
+                background-position: 100% 50%;
+                letter-spacing: 0.02em;
+            }
+        }
+
+        .menu-item:hover .menu-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -25%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.6), transparent);
+            transform: skewX(-12deg);
+            pointer-events: none;
+            animation: shineSweepLetters 2.4s ease-out forwards;
+        }
+
+        @keyframes shineSweepLetters {
+            0% {
+                left: -40%;
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.9;
+            }
+            100% {
+                left: 120%;
+                opacity: 0;
+            }
+        }
+
+        .menu-item:hover .menu-link {
+            transform: translateX(5px);
+            transition: transform 1.8s ease;
+        }
+
+        .menu-link:focus-visible {
+            outline: 1px solid #3b82f6;
+            outline-offset: 4px;
+            border-radius: 2px;
+            background: transparent;
+        }
+
+        .menu-item:focus-within .menu-track::before {
+            left: calc(100% + 12px);
+            background: linear-gradient(180deg, #3b82f6, #60a5fa);
+            width: 4px;
+            height: 2.2rem;
+            box-shadow: 0 0 10px #3b82f6;
+            transition: all 2.2s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+        }
+
+        .menu-item:focus-within .menu-text {
+            color: #3b82f6;
+            -webkit-text-stroke: 0px transparent;
+            text-stroke: 0px transparent;
+            background: linear-gradient(120deg, #3b82f6, #60a5fa, #93c5fd);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            transition: all 2.2s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+        }
+
+        @media (max-width: 650px) {
+            .menu-link {
+                font-size: 1.8rem;
+            }
+            .menu-text {
+                -webkit-text-stroke: 1.2px #1a4d8c;
+                text-stroke: 1.2px #1a4d8c;
+            }
+            .menu-track::before {
+                left: -18px;
+                height: 1.5rem;
+                width: 3px;
+            }
+            .menu-item:hover .menu-track::before {
+                left: calc(100% + 8px);
+                height: 1.9rem;
+            }
+            .vertical-menu {
+                gap: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-link {
+                font-size: 1.5rem;
+            }
+            .menu-text {
+                -webkit-text-stroke: 1px #1a4d8c;
+                text-stroke: 1px #1a4d8c;
+            }
+            .menu-track::before {
+                left: -14px;
+                height: 1.3rem;
+                width: 2.5px;
+            }
+            .menu-item:hover .menu-track::before {
+                left: calc(100% + 6px);
+                height: 1.6rem;
+            }
+            .vertical-menu {
+                gap: 1.3rem;
+            }
+        }
+
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-track {
+            z-index: 2;
+        }
+        
+        .menu-link {
+            position: relative;
+            z-index: 3;
+        }
+
+        .menu-item, .menu-track, .menu-link, .menu-text {
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+<div class="flex-col">
+    <div class="menu-container">
+        <nav aria-label="Menu vertical com letras contornadas que preenchem lentamente">
+            <ul class="vertical-menu">
+                <li class="menu-item">
+                    <div class="menu-track">
+                        <a href="#" class="menu-link" aria-current="page">
+                            <span class="menu-text">HOME</span>
+                        </a>
+                    </div>
+                </li>
+                <li class="menu-item">
+                    <div class="menu-track">
+                        <a href="#" class="menu-link">
+                            <span class="menu-text">ABOUT</span>
+                        </a>
+                    </div>
+                </li>
+                <li class="menu-item">
+                    <div class="menu-track">
+                        <a href="#" class="menu-link">
+                            <span class="menu-text">SERVICES</span>
+                        </a>
+                    </div>
+                </li>
+                <li class="menu-item">
+                    <div class="menu-track">
+                        <a href="#" class="menu-link">
+                            <span class="menu-text">TEAM</span>
+                        </a>
+                    </div>
+                </li>
+                <li class="menu-item">
+                    <div class="menu-track">
+                        <a href="#" class="menu-link">
+                            <span class="menu-text">CONTACT</span>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+</body>
+</html>
